@@ -109,7 +109,7 @@ def titulares(consulta, maximo=6):
     return [f"{f:%d/%m %H:%M} UTC - {t}" for f, t in lista[:maximo]]
 
 
-MODELOS = ["gemini-flash-latest", "gemini-3.5-flash-lite",
+MODELOS = ["gemini-3.5-flash-lite", "gemini-flash-latest",
            "gemini-3.6-flash", "gemini-3.1-flash-lite"]
 
 
@@ -183,7 +183,7 @@ TITULARES 24H: {json.dumps(noticias, ensure_ascii=False)}"""
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 ESTADO = "estado.txt"
-MAX_DEBATES_DIA = 4
+MAX_DEBATES_DIA = 20
 
 
 def telegram(metodo, **datos):
